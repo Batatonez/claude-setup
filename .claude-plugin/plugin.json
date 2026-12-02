@@ -1,0 +1,19 @@
+{
+  "name": "orchestrator-kit",
+  "version": "1.0.0",
+  "description": "Sistema de trabalho com Claude Code: orquestrador que delega para workers Claude e OpenAI (Codex), regras anti-overengineering, memória entre sessões, skills e plugins fixados.",
+  "author": {
+    "name": "claude-setup contributors",
+    "url": "https://github.com/Batatonez/claude-setup"
+  },
+  "homepage": "https://github.com/Batatonez/claude-setup",
+  "repository": "https://github.com/Batatonez/claude-setup",
+  "license": "MIT",
+  "keywords": [
+    "orchestrator",
+    "workers",
+    "codex",
+    "memory",
+    "skills"
+  ]
+}

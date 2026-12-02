@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-setup",
+  "description": "Marketplace do claude-setup.",
+  "owner": {
+    "name": "claude-setup"
+  },
+  "plugins": [
+    {
+      "name": "orchestrator-kit",
+      "source": "./",
+      "description": "Instala no projeto o sistema de orquestrador e workers (Claude e Codex), memória entre sessões, skills e plugins. Chame com /claude-setup.",
+      "category": "productivity",
+      "homepage": "https://github.com/Batatonez/claude-setup",
+      "author": {
+        "name": "claude-setup contributors",
+        "url": "https://github.com/Batatonez/claude-setup"
+      }
+    }
+  ]
+}
