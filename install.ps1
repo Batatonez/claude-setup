@@ -17,7 +17,7 @@ $Src = $PSScriptRoot
 $Target = (Get-Location).Path
 $Start = '<!-- claude-setup:start -->'
 $End = '<!-- claude-setup:end -->'
-$Skills = @('unslop', 'apple-design', 'search-first', 'xtool', 'motion-principles')
+$Skills = @('claude-setup', 'unslop', 'apple-design', 'search-first', 'xtool', 'motion-principles')
 $Utf8 = New-Object System.Text.UTF8Encoding $false
 
 if ((Resolve-Path $Target).Path -eq (Resolve-Path $Src).Path) {

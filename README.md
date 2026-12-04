@@ -15,7 +15,7 @@ Um jeito de trabalhar com o Claude Code, empacotado para instalar em qualquer pr
 | `CLAUDE.md` | Bloco de regras no topo, entre `<!-- claude-setup:start -->` e `<!-- claude-setup:end -->`. O que já existia fica embaixo. |
 | `AGENTS.md` | Regras do worker e o resumo padrão de 4 itens (mesmo esquema de marcadores). |
 | `.claude/agents/` | `worker-haiku`, `worker-sonnet`, `worker-opus`. |
-| `.claude/skills/` | unslop, apple-design, search-first, xtool, motion-principles. |
+| `.claude/skills/` | claude-setup, unslop, apple-design, search-first, xtool, motion-principles. Ficam no repositório, então valem também nas sessões na nuvem. |
 | `.claude/settings.json` | `availableModels` sem Fable, marketplaces fixados por SHA e plugins habilitados. Mesclado: chaves existentes ficam. |
 | `MEMORY.md` | Memória da conversa: pedidos, decisões, preferências e porquês. |
 | `docs/STATUS.md` | Onde paramos: pronto, em andamento, próximo passo, pendências. |
@@ -45,18 +45,24 @@ As regras completas estão em [`templates/CLAUDE-block.md`](templates/CLAUDE-blo
 
 Escolha um jeito. Todos são idempotentes: rodar de novo atualiza o bloco de regras e completa o que faltar, sem duplicar nem apagar.
 
-**(a) Como plugin**, dentro do Claude Code:
+**Na nuvem (claude.ai/code), use (b).** A sessão na nuvem roda num container novo: plugin instalado com `/plugin` ou `claude plugin install` some na sessão seguinte, e marketplaces declarados no `.claude/settings.json` do repositório não são adicionados. O que passa de uma sessão para outra é o que está commitado no repositório, e é isso que o (b) e o (c) fazem: depois do commit, `/claude-setup` funciona em toda sessão nova, porque a skill fica em `.claude/skills/claude-setup`.
+
+**(a) Como plugin, no terminal ou no app desktop** (Claude Code no seu computador):
 
 ```
 /plugin marketplace add Batatonez/claude-setup
 /plugin install orchestrator-kit@claude-setup
 ```
 
-O marketplace se chama `claude-setup`; o plugin, `orchestrator-kit` (o Claude Code reserva para a Anthropic nomes de plugin que começam com `claude-`). Depois, no projeto, chame `/claude-setup` (se outro plugin tiver uma skill com o mesmo nome, use `/orchestrator-kit:claude-setup`).
+Ou no shell: `claude plugin install orchestrator-kit --marketplace Batatonez/claude-setup`.
 
-**(b) Pedindo a um Claude**, em qualquer sessão:
+O marketplace se chama `claude-setup`; o plugin, `orchestrator-kit` (o Claude Code reserva para a Anthropic nomes de plugin que começam com `claude-`). Depois, no projeto, chame `/orchestrator-kit:claude-setup` (`/claude-setup` também funciona se nenhuma outra skill tiver esse nome). Para ter o plugin nas sessões na nuvem, adicione o marketplace `Batatonez/claude-setup` na sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins) e abra uma sessão nova.
+
+**(b) Pedindo a um Claude**, em qualquer sessão (inclusive na nuvem):
 
 > instala o claude-setup: https://github.com/Batatonez/claude-setup
+
+Ele clona o repositório numa pasta temporária, roda o instalador e mostra o diff. Faça o commit e o push para valer nas próximas sessões.
 
 **(c) Pelo terminal**, na raiz do projeto:
 
@@ -81,7 +87,7 @@ Na nuvem, a rede do ambiente precisa liberar `auth.openai.com`, `api.openai.com`
 
 ## Plugins
 
-Instalados pelo `install.sh`/`install.ps1` (CLI `claude plugin`) e declarados no `.claude/settings.json`, então o Claude Code também oferece instalar ao confiar no projeto. Nenhum código de plugin é copiado para este repositório: cada marketplace de terceiro aponta para o repositório original, **fixado no commit** abaixo. Para atualizar, leia o código do commit novo antes de trocar o SHA.
+Instalados pelo `install.sh`/`install.ps1` (CLI `claude plugin`) e declarados no `.claude/settings.json`, então o Claude Code no seu computador também oferece instalar ao confiar no projeto. Na nuvem isso não acontece: cada sessão começa sem eles, então rode o instalador de novo na sessão nova (`/claude-setup` faz isso; ele é idempotente) ou adicione os plugins na sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins). Nenhum código de plugin é copiado para este repositório: cada marketplace de terceiro aponta para o repositório original, **fixado no commit** abaixo. Para atualizar, leia o código do commit novo antes de trocar o SHA.
 
 | Plugin | O que faz | Fonte (commit fixado) |
 |---|---|---|
@@ -99,7 +105,7 @@ A transcrição local por WhisperX da `watch` é opcional e não é instalada aq
 
 | Skill | Para quê |
 |---|---|
-| `claude-setup` | Instala tudo isto no projeto (vem no plugin `orchestrator-kit`, não é copiada para o projeto). |
+| `claude-setup` | Instala tudo isto no projeto. Vem no plugin `orchestrator-kit` e o instalador também copia para `.claude/skills/`, para funcionar na nuvem. |
 | `unslop` | Tira a cara de "gerado por IA" das telas. Obrigatória em toda tela nova. |
 | `apple-design` | Interfaces fluidas no estilo Apple: molas, gestos, materiais, tipografia. |
 | `motion-principles` | 19 princípios de UX e animação, com checklist de auditoria. |

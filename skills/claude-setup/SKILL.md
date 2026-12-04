@@ -10,7 +10,7 @@ Você vai instalar o sistema de trabalho do claude-setup no projeto aberto (a ra
 ## Onde estão os arquivos
 
 - Instalado como plugin: a raiz do claude-setup fica dois níveis acima da pasta desta skill (`<pasta desta skill>/../..`), com `templates/`, `skills/`, `install.sh` e `install.ps1`.
-- Se essa pasta não tiver `templates/` (por exemplo, o usuário só mandou o link), clone numa pasta temporária fora do projeto: `git clone --depth 1 https://github.com/Batatonez/claude-setup <pasta-temporária>`.
+- Se essa pasta não tiver `templates/` (por exemplo, a skill está em `.claude/skills/` ou o usuário só mandou o link), clone numa pasta temporária fora do projeto: `git clone --depth 1 https://github.com/Batatonez/claude-setup <pasta-temporária>`.
 
 Chame essa pasta de `SETUP` abaixo.
 
@@ -32,7 +32,7 @@ Na raiz do projeto, rode o instalador (ele é idempotente e refaz o Passo 1 do m
 Ele faz:
 - `AGENTS.md` com a seção do worker (mesmo esquema de marcadores, no topo);
 - `.claude/agents/worker-haiku.md`, `worker-sonnet.md`, `worker-opus.md`;
-- `.claude/skills/` com unslop, apple-design, search-first, xtool e motion-principles;
+- `.claude/skills/` com claude-setup (esta skill, para chamar `/claude-setup` em qualquer sessão nova, inclusive na nuvem), unslop, apple-design, search-first, xtool e motion-principles;
 - mescla de `.claude/settings.json` (acrescenta `availableModels` sem Fable, marketplaces fixados por SHA e `enabledPlugins`, sem apagar chaves existentes);
 - `MEMORY.md`, `docs/STATUS.md` e `docs/DELEGATION_LOG.md` a partir dos templates, só se não existirem;
 - `.gitignore` com `.orchestrator/` e `.env`;

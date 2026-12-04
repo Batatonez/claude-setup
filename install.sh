@@ -15,7 +15,7 @@ MEDIA=1
 PLUGINS=1
 START='<!-- claude-setup:start -->'
 END='<!-- claude-setup:end -->'
-SKILLS=(unslop apple-design search-first xtool motion-principles)
+SKILLS=(claude-setup unslop apple-design search-first xtool motion-principles)
 
 for arg in "$@"; do
     case "$arg" in
