@@ -230,4 +230,11 @@ if (-not $NoPlugins) {
 }
 
 Write-Host ''
-Write-Host 'Pronto. Próximo passo: abra o Claude Code neste projeto e faça o Passo 0 (veja o README do claude-setup).'
+Write-Host 'Pronto. O que falta:'
+Write-Host '  1. Faça commit e push destes arquivos (.claude/, CLAUDE.md, AGENTS.md, MEMORY.md, docs/).'
+Write-Host '  2. Skills e plugins só aparecem numa SESSÃO NOVA (feche esta e abra outra no mesmo repositório e branch). É normal: a lista é carregada só no início da sessão.'
+Write-Host '  3. Na nuvem (claude.ai/code), cada sessão é um container novo: plugin instalado pela CLI some. Adicione UMA vez por conta, em claude.ai/customize/plugins, estes marketplaces:'
+$marketplaces = ReadText (Join-Path $Src 'templates/.claude/settings.json') | ConvertFrom-Json
+foreach ($m in $marketplaces.extraKnownMarketplaces.PSObject.Properties) { Write-Host "       $($m.Value.source.repo)" }
+Write-Host '     Sem isso os plugins não aparecem nas sessões na nuvem (as skills de .claude/skills/ aparecem mesmo assim).'
+Write-Host '  4. Na sessão nova, faça o Passo 0 (veja o README do claude-setup).'
