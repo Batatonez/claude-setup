@@ -25,7 +25,7 @@ O bloco traz: o orquestrador, Fable e `best` proibidos, modelos e roteamento, an
 
 ## Passo 2: o resto da instalação
 
-Na raiz do projeto, rode o instalador (ele é idempotente e refaz o Passo 1 do mesmo jeito, sem duplicar):
+Na **raiz do repositório do projeto atual** (nunca num projeto de teste), rode o instalador (ele é idempotente e refaz o Passo 1 do mesmo jeito, sem duplicar):
 - Linux, macOS, Git Bash: `bash SETUP/install.sh`
 - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File SETUP\install.ps1`
 
@@ -56,7 +56,15 @@ Se não der para rodar o instalador, faça o mesmo à mão, copiando de `SETUP/t
    Anote quais funcionam na seção "Ambiente" do `docs/DELEGATION_LOG.md`.
 4. Peça ao usuário para abrir `/model` e confirmar que o Fable não aparece.
 5. Escreva a primeira entrada do `MEMORY.md` (data e "claude-setup instalado") e atualize o `docs/STATUS.md`.
-6. Mostre ao usuário o `git diff`, explique o que foi instalado e pergunte se pode fazer o commit (e o push).
+6. Mostre ao usuário o `git diff` e explique o que foi instalado.
+7. Faça commit e push dos arquivos gerados na branch de trabalho (se o usuário pediu para instalar, isso já está autorizado; senão, pergunte antes).
+
+## Passo 4: avisar o usuário (obrigatório, explícito)
+
+Diga ao usuário, com estas palavras ou equivalentes:
+
+1. **Skills e plugins só aparecem numa SESSÃO NOVA.** A lista é carregada só no início da sessão; esta sessão não os mostra e isso é normal. Ele deve fechar e abrir outra no mesmo repositório e branch.
+2. **Na nuvem (claude.ai/code)**, cada sessão é um container novo e plugin instalado pela CLI some. Só persiste o que está commitado (as 6 skills de `.claude/skills/`, agentes, settings) e o que está adicionado na conta. Entregue a lista exata dos marketplaces para ele adicionar **uma vez por conta** em claude.ai/customize/plugins, no formato `owner/repo`, lida de `extraKnownMarketplaces` em `.claude/settings.json` (campo `source.repo` de cada um). Sem isso, os 7 plugins não aparecem nas sessões na nuvem; as 6 skills locais aparecem mesmo assim.
 
 ## Anti-overengineering
 

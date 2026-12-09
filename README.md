@@ -43,9 +43,15 @@ As regras completas estão em [`templates/CLAUDE-block.md`](templates/CLAUDE-blo
 
 ## Como instalar
 
+**Na nuvem (claude.ai/code), cole isto numa sessão nova** (a instalação roda na raiz do repositório aberto):
+
+> Instala o claude-setup de https://github.com/Batatonez/claude-setup na raiz deste repo, faz commit e push, e me diz o que eu preciso fazer depois.
+
 Escolha um jeito. Todos são idempotentes: rodar de novo atualiza o bloco de regras e completa o que faltar, sem duplicar nem apagar.
 
-**Na nuvem (claude.ai/code), use (b).** A sessão na nuvem roda num container novo: plugin instalado com `/plugin` ou `claude plugin install` some na sessão seguinte, e marketplaces declarados no `.claude/settings.json` do repositório não são adicionados. O que passa de uma sessão para outra é o que está commitado no repositório, e é isso que o (b) e o (c) fazem: depois do commit, `/claude-setup` funciona em toda sessão nova, porque a skill fica em `.claude/skills/claude-setup`.
+**Na nuvem, use (b).** A sessão na nuvem roda num container novo: plugin instalado com `/plugin` ou `claude plugin install` some na sessão seguinte, e marketplaces declarados no `.claude/settings.json` do repositório não são adicionados. O que passa de uma sessão para outra é (1) o que está commitado no repositório (`.claude/skills/`, agentes, settings) e (2) os marketplaces e plugins adicionados na sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins). Por isso, depois do commit, as 6 skills (inclusive `/claude-setup`) aparecem em toda sessão nova do repositório; os 7 plugins só aparecem se você adicionar os marketplaces na conta (veja "Plugins").
+
+**Skills e plugins só aparecem numa sessão nova.** A lista é carregada no início da sessão; a sessão que instalou não os mostra. Feche e abra outra no mesmo repositório e branch. Isso é normal.
 
 **(a) Como plugin, no terminal ou no app desktop** (Claude Code no seu computador):
 
@@ -58,11 +64,12 @@ Ou no shell: `claude plugin install orchestrator-kit --marketplace Batatonez/cla
 
 O marketplace se chama `claude-setup`; o plugin, `orchestrator-kit` (o Claude Code reserva para a Anthropic nomes de plugin que começam com `claude-`). Depois, no projeto, chame `/orchestrator-kit:claude-setup` (`/claude-setup` também funciona se nenhuma outra skill tiver esse nome). Para ter o plugin nas sessões na nuvem, adicione o marketplace `Batatonez/claude-setup` na sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins) e abra uma sessão nova.
 
-**(b) Pedindo a um Claude**, em qualquer sessão (inclusive na nuvem):
+**(b) Pedindo a um Claude**, em qualquer sessão (inclusive na nuvem), com o prompt do topo desta seção. O Claude:
 
-> instala o claude-setup: https://github.com/Batatonez/claude-setup
-
-Ele clona o repositório numa pasta temporária, roda o instalador e mostra o diff. Faça o commit e o push para valer nas próximas sessões.
+1. clona o repositório numa pasta temporária e roda o instalador na **raiz do repositório do projeto atual** (não num projeto de teste);
+2. faz commit e push dos arquivos gerados na branch de trabalho;
+3. avisa que as skills e plugins só aparecem numa sessão nova;
+4. na nuvem, entrega a lista dos marketplaces para você adicionar uma vez por conta em claude.ai/customize/plugins.
 
 **(c) Pelo terminal**, na raiz do projeto:
 
@@ -87,7 +94,19 @@ Na nuvem, a rede do ambiente precisa liberar `auth.openai.com`, `api.openai.com`
 
 ## Plugins
 
-Instalados pelo `install.sh`/`install.ps1` (CLI `claude plugin`) e declarados no `.claude/settings.json`, então o Claude Code no seu computador também oferece instalar ao confiar no projeto. Na nuvem isso não acontece: cada sessão começa sem eles, então rode o instalador de novo na sessão nova (`/claude-setup` faz isso; ele é idempotente) ou adicione os plugins na sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins). Nenhum código de plugin é copiado para este repositório: cada marketplace de terceiro aponta para o repositório original, **fixado no commit** abaixo. Para atualizar, leia o código do commit novo antes de trocar o SHA.
+Instalados pelo `install.sh`/`install.ps1` (CLI `claude plugin`) e declarados no `.claude/settings.json`, então o Claude Code no seu computador também oferece instalar ao confiar no projeto. Na nuvem o plugin instalado pela CLI some quando o container é reciclado, e rodar o instalador de novo não faz os plugins aparecerem na sessão que está aberta (a lista é carregada só no início). Para tê-los em toda sessão na nuvem, adicione **uma vez por conta**, em [claude.ai/customize/plugins](https://claude.ai/customize/plugins), estes marketplaces (formato `owner/repo`):
+
+```
+heygen-com/hyperframes
+anthropics/claude-plugins-official
+morluto/rea
+latent-spaces/brag
+haider-nawaz/liquid-glass-skill
+bradautomates/claude-video
+goul4rt/lgpd-skills
+```
+
+Sem isso, os 7 plugins não aparecem nas sessões na nuvem (as 6 skills de `.claude/skills/` aparecem mesmo assim). Depois de adicionar, abra uma sessão nova. Nenhum código de plugin é copiado para este repositório: cada marketplace de terceiro aponta para o repositório original, **fixado no commit** abaixo. Para atualizar, leia o código do commit novo antes de trocar o SHA.
 
 | Plugin | O que faz | Fonte (commit fixado) |
 |---|---|---|

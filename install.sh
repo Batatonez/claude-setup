@@ -306,4 +306,12 @@ if [[ "$PLUGINS" == 1 ]]; then
     setup_plugins || true
 fi
 
-printf '\nPronto. Próximo passo: abra o Claude Code neste projeto e faça o Passo 0 (veja o README do claude-setup).\n'
+printf '\nPronto. O que falta:\n'
+printf '  1. Faça commit e push destes arquivos (.claude/, CLAUDE.md, AGENTS.md, MEMORY.md, docs/).\n'
+printf '  2. Skills e plugins só aparecem numa SESSÃO NOVA (feche esta e abra outra no mesmo repositório e branch). É normal: a lista é carregada só no início da sessão.\n'
+printf '  3. Na nuvem (claude.ai/code), cada sessão é um container novo: plugin instalado pela CLI some. Adicione UMA vez por conta, em claude.ai/customize/plugins, estes marketplaces:\n'
+plugin_manifest 2>/dev/null | while IFS=$'\t' read -r kind name repo ref; do
+    if [[ "$kind" == M ]]; then printf '       %s\n' "$repo"; fi
+done
+printf '     Sem isso os plugins não aparecem nas sessões na nuvem (as skills de .claude/skills/ aparecem mesmo assim).\n'
+printf '  4. Na sessão nova, faça o Passo 0 (veja o README do claude-setup).\n'
