@@ -16,7 +16,7 @@ Um jeito de trabalhar com o Claude Code, empacotado para instalar em qualquer pr
 | `AGENTS.md` | Regras do worker e o resumo padrão de 4 itens (mesmo esquema de marcadores). |
 | `.claude/agents/` | `worker-haiku`, `worker-sonnet`, `worker-opus`. |
 | `.claude/skills/` | claude-setup, unslop, apple-design, search-first, xtool, motion-principles. Ficam no repositório, então valem também nas sessões na nuvem. |
-| `.claude/settings.json` | `availableModels` sem Fable, marketplaces fixados por SHA e plugins habilitados. Mesclado: chaves existentes ficam. |
+| `.claude/settings.json` | `availableModels` sem Fable, auto compact em 400k (Opus e Sonnet), marketplaces fixados por SHA e plugins habilitados. Mesclado: chaves existentes ficam. |
 | `MEMORY.md` | Memória da conversa: pedidos, decisões, preferências e porquês. |
 | `docs/STATUS.md` | Onde paramos: pronto, em andamento, próximo passo, pendências. |
 | `docs/DELEGATION_LOG.md` | Uma linha por tarefa: data, tarefa, nível, modelo, resultado. |

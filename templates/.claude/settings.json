@@ -5,6 +5,10 @@
     "sonnet",
     "haiku"
   ],
+  "modelSettings": {
+    "claude-opus-5-5": { "autoCompactWindow": 400000 },
+    "claude-sonnet-5-5": { "autoCompactWindow": 400000 }
+  },
   "extraKnownMarketplaces": {
     "hyperframes": {
       "source": {
