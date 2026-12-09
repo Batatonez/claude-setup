@@ -51,7 +51,7 @@ Escolha um jeito. Todos são idempotentes: rodar de novo atualiza o bloco de reg
 
 **Na nuvem, use (b).** A sessão na nuvem roda num container novo: plugin instalado com `/plugin` ou `claude plugin install` some na sessão seguinte, e marketplaces declarados no `.claude/settings.json` do repositório não são adicionados. O que passa de uma sessão para outra é (1) o que está commitado no repositório (`.claude/skills/`, agentes, settings) e (2) os marketplaces e plugins adicionados na sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins). Por isso, depois do commit, as 6 skills (inclusive `/claude-setup`) aparecem em toda sessão nova do repositório; os 7 plugins só aparecem se você adicionar os marketplaces na conta (veja "Plugins").
 
-**Skills e plugins só aparecem numa sessão nova.** A lista é carregada no início da sessão; a sessão que instalou não os mostra. Feche e abra outra no mesmo repositório e branch. Isso é normal.
+**Skills e plugins só aparecem numa sessão nova.** A lista é carregada no início da sessão; a sessão que instalou não os mostra. Feche e abra outra no mesmo repositório e branch. Isso é normal. O bloco do CLAUDE.md tem precedência sobre instruções antigas que contradigam o fluxo de trabalho, e a skill lista essas linhas conflitantes para você decidir se remove.
 
 **(a) Como plugin, no terminal ou no app desktop** (Claude Code no seu computador):
 

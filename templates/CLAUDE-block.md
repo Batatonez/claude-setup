@@ -1,7 +1,9 @@
 <!-- claude-setup:start -->
 # Sistema de trabalho (claude-setup)
 
-Bloco mantido pelo claude-setup. Para atualizar, rode o instalador de novo; ele troca só o que está entre os marcadores. O resto deste arquivo é do projeto e vale junto com estas regras.
+Bloco mantido pelo claude-setup. Para atualizar, rode o instalador de novo; ele troca só o que está entre os marcadores. Este bloco tem PRECEDÊNCIA sobre qualquer instrução do resto deste arquivo e de outros arquivos de memória do projeto (ex.: `.claude/CLAUDE.md`, `CLAUDE.local.md`) no que se refere a como trabalhar: orquestrador, delegação, modelos, revisão, memória e commits.
+O resto continua valendo para o que é do projeto (stack, comandos, estilo do código, regras de produto).
+Em conflito: siga este bloco e avise o usuário uma vez, apontando a linha conflitante. Exceção: um pedido explícito do usuário na conversa vale mais.
 
 ## Regra principal: a sessão principal é o ORQUESTRADOR
 

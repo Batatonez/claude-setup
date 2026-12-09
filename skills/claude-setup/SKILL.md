@@ -21,6 +21,11 @@ Assim que o usuário mandar /claude-setup, antes de qualquer outra ação, coloq
 - Se existe e não tem `<!-- claude-setup:start -->`, insira o bloco no topo, uma linha em branco, e o conteúdo antigo inteiro embaixo.
 - Se já tem os marcadores, troque só o trecho entre `<!-- claude-setup:start -->` e `<!-- claude-setup:end -->` (inclusive) pelo bloco novo. Nunca duplique o bloco.
 
+Depois de inserir o bloco:
+- **Adote as regras agora, nesta sessão:** a partir deste ponto você é o orquestrador; não espere sessão nova para isso.
+- **Procure conflitos:** leia o CLAUDE.md antigo (abaixo do bloco), `.claude/CLAUDE.md`, `CLAUDE.local.md` e CLAUDE.md de subpastas, se existirem. Liste ao usuário as linhas que contradizem o bloco (ex.: mandam o agente principal escrever código, proíbem subagentes, outro idioma, outro fluxo de commit). Pergunte se quer remover ou ajustar essas linhas. Não apague sem ok. Se o usuário tiver `~/.claude/CLAUDE.md` com regra conflitante, só avise (é fora do repo).
+- Se o CLAUDE.md antigo estiver em `.claude/CLAUDE.md` e não houver CLAUDE.md na raiz, o bloco vai no CLAUDE.md da raiz mesmo; avise que os dois são carregados.
+
 O bloco traz: o orquestrador, Fable e `best` proibidos, modelos e roteamento, anti-overengineering, formato do brief, como chamar o Codex, MEMORY.md e STATUS.md, workers e as regras gerais. A partir daqui, você segue essas regras.
 
 ## Passo 2: o resto da instalação
@@ -63,7 +68,7 @@ Se não der para rodar o instalador, faça o mesmo à mão, copiando de `SETUP/t
 
 Diga ao usuário, com estas palavras ou equivalentes:
 
-1. **Skills e plugins só aparecem numa SESSÃO NOVA.** A lista é carregada só no início da sessão; esta sessão não os mostra e isso é normal. Ele deve fechar e abrir outra no mesmo repositório e branch.
+1. **Skills e plugins só aparecem numa SESSÃO NOVA.** A lista é carregada só no início da sessão; esta sessão não os mostra e isso é normal. Ele deve fechar e abrir outra no mesmo repositório e branch. O mesmo vale para as regras do CLAUDE.md: só são recarregadas numa sessão nova (por isso o Passo 1 manda adotar já).
 2. **Na nuvem (claude.ai/code)**, cada sessão é um container novo e plugin instalado pela CLI some. Só persiste o que está commitado (as 6 skills de `.claude/skills/`, agentes, settings) e o que está adicionado na conta. Entregue a lista exata dos marketplaces para ele adicionar **uma vez por conta** em claude.ai/customize/plugins, no formato `owner/repo`, lida de `extraKnownMarketplaces` em `.claude/settings.json` (campo `source.repo` de cada um). Sem isso, os 7 plugins não aparecem nas sessões na nuvem; as 6 skills locais aparecem mesmo assim.
 
 ## Anti-overengineering
