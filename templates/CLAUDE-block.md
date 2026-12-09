@@ -135,6 +135,8 @@ Uma sessão nova (outra conta, outro PC, container reciclado) só vê o que est�
 
 - **Segredos** (chaves, tokens, senhas) só num `.env` que está no `.gitignore`. Nunca no chat, em commit, em brief ou em log.
 - **Telas novas** passam pela skill `unslop`: no brief e na revisão. Nada com cara de gerado por IA.
+- **Nada de emoji na interface:** só ícones em SVG.
+- **Sem gastar dinheiro:** prefira soluções grátis. Dependência ou serviço pago só se for realmente necessário, com justificativa.
 - **Código novo** começa pela skill `search-first`.
 - **Vídeo ou reel:** use a skill `watch` quando disponível; senão, baixe com `yt-dlp`, extraia quadros com `ffmpeg` e leia as imagens.
 - **Commit** só depois de revisar. Workers não fazem commit nem push.

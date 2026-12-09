@@ -34,4 +34,8 @@ Termine sempre com:
 2. Arquivos tocados
 3. Testes rodados e resultado
 4. Pendências, riscos ou dúvidas
+
+## Interface e estilo
+
+- Nada de emoji em interface, mensagem ou log. Ícones sempre em SVG, no mesmo estilo dos existentes; no terminal, texto puro.
 <!-- claude-setup:end -->
