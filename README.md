@@ -29,9 +29,9 @@ E na máquina: Codex CLI, yt-dlp e ffmpeg (para assistir vídeos), e os plugins 
 | Nível | Exemplos | Claude | Codex |
 |---|---|---|---|
 | 1. Mecânico | Formatar, renomear, docs, rodar testes e resumir | `worker-haiku` | `gpt-6-luna` |
-| 2. Escopo claro | Uma rota da API, uma tela, uma função com testes | `worker-sonnet` | `gpt-6-luna` ou `gpt-6.1-sol` |
-| 3. Difícil | Autenticação, upload, multiplataforma, bug sem causa clara, arquitetura | `worker-opus` | `gpt-6.1-sol` |
-| 4. Crítico | Revisão de segurança antes de ir para a internet, mudança de arquitetura | `worker-opus` + segunda opinião | `gpt-6-astra` |
+| 2. Escopo claro | Uma rota da API, uma tela, uma função com testes | `worker-sonnet` | `gpt-6-luna` ou `gpt-6.2-sol` |
+| 3. Difícil | Autenticação, upload, multiplataforma, bug sem causa clara, arquitetura | `worker-opus` | `gpt-6.2-sol` |
+| 4. Crítico | Revisão de segurança antes de ir para a internet, mudança de arquitetura | `worker-opus` + segunda opinião | `gpt-6.3-astra` |
 
 - Começa pelo nível mais baixo que resolve com segurança.
 - Quem escreve não revisa: código de risco de uma família (Claude ou OpenAI) é revisado pela outra.
@@ -87,7 +87,7 @@ Opções: `--force` / `-Force` sobrescreve agentes e skills (nunca a memória); 
 
 Depois de instalar, abra o Claude Code no projeto e faça o **Passo 0**:
 1. `codex --version` e login (`codex login`; na nuvem, `codex login --device-auth`).
-2. Teste cada modelo: `codex exec --ephemeral -m gpt-6-luna "Responda apenas: OK"` (e `gpt-6.1-sol`, `gpt-6-astra`). Anote no `docs/DELEGATION_LOG.md`.
+2. Teste cada modelo: `codex exec --ephemeral -m gpt-6-luna "Responda apenas: OK"` (e `gpt-6.2-sol`, `gpt-6.3-astra`). Anote no `docs/DELEGATION_LOG.md`.
 3. Abra `/model` e confira que o Fable não aparece.
 
 Na nuvem, a rede do ambiente precisa liberar `auth.openai.com`, `api.openai.com` e `chatgpt.com` para o Codex, e `github.com` para os plugins.
